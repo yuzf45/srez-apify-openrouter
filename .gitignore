@@ -1,0 +1,9 @@
+nutrition/
+.vercel/
+.env*
+node_modules/
+*.mp4
+*.m4a
+*.part
+*.pem
+*.key

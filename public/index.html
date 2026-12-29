@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.apify.com https://openrouter.ai; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Срез · Анализ веб-страниц</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 36 36" width="36" height="36" fill="currentColor"><path d="M1 11 18 2l17 9-17 9zM1 18l4-2 13 7 13-7 4 2-17 9zM1 25l4-2 13 7 13-7 4 2-17 9z"/></svg>Срез</div>
+<button id="settings"><svg viewBox="0 0 24 24"><path d="M14 13a6 6 0 1 0-3-3L2 19v3h4v-3h3v-2z"/><circle cx="17" cy="7" r="1"/></svg><span id="keyLabel">Ключи API</span></button></header>
+<main>
+<section class="hero"><div><small>АНАЛИЗ ВЕБ-СТРАНИЦ</small>
+<h1>Из ссылки<br>в <em>главное.</em></h1>
+<p>Вставьте ссылку на статью или сайт. Apify соберёт текст, а ИИ выделит самое важное.</p></div>
+<img src="art.svg" alt=""></section>
+<form id="analyze" class="card">
+<label for="url">Ссылка на страницу</label>
+<div class="row"><div class="field"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><input id="url" type="url" required placeholder="https://example.com" maxlength="2000"></div>
+<button class="primary" id="run">Анализировать <span>↗</span></button></div>
+<div class="modes"><strong>Формат</strong>
+<label><input type="radio" name="mode" value="0" checked><span>Кратко</span></label>
+<label><input type="radio" name="mode" value="1"><span>По пунктам</span></label>
+<label><input type="radio" name="mode" value="2"><span>Подробно</span></label>
+<button type="button" class="link" id="example">Посмотреть пример</button></div>
+</form>
+<div role="status" id="status"></div>
+<section class="card" id="result" hidden><small id="source"></small><h2 id="heading"></h2><div id="answer"></div><details><summary>Исходный текст</summary><p id="extract"></p></details><button id="copy">Скопировать разбор</button></section>
+<footer>Apify <b>→</b> OpenRouter <span>Только для общедоступных страниц</span></footer>
+</main>
+<dialog id="dialog"><form id="keys" autocomplete="off">
+<button class="close" type="button" aria-label="Закрыть">×</button><h2>Ключи API</h2>
+<p>Браузер отправляет каждый ключ напрямую его сервису. Ключи действуют на этой странице до её перезагрузки.</p>
+<label for="apify">Apify <a href="https://console.apify.com/settings/integrations" target="_blank" rel="noreferrer">Получить токен ↗</a></label>
+<input id="apify" required type="password" placeholder="Токен Apify" autocomplete="off">
+<label for="router">OpenRouter <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noreferrer">Получить ключ ↗</a></label>
+<input id="router" required type="password" placeholder="Ключ OpenRouter" autocomplete="off">
+<p>Apify может списать средства за сбор страницы. До 12 000 символов текста получит бесплатная модель через OpenRouter.</p>
+<button class="primary" id="apply">Применить</button>
+<button type="button" class="link" id="clear">Очистить ключи</button>
+</form></dialog>
+</body></html>
